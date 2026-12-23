@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b13">
+<title>Neon Chai | Tea Shop Profit & Loss</title>
+<style>
+:root{--bg:#080b13;--panel:#101827;--panel2:#121e2d;--line:#26384b;--text:#effaff;--muted:#8da3b8;--cyan:#28f0e0;--pink:#ff3dbb;--lime:#b8ff4d;--red:#ff5574;--gold:#ffd166;--shadow:0 18px 55px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 5%,#18204a 0,transparent 27rem),radial-gradient(circle at 5% 50%,#092b30 0,transparent 24rem),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}.app{max-width:1220px;margin:auto;padding:24px 22px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0 26px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#123c42,#29163f);border:1px solid #28f0e077;box-shadow:0 0 25px #28f0e033}
+.brand h1{font-size:18px;letter-spacing:.13em;margin:0}.brand small{display:block;color:var(--cyan);font-size:9px;letter-spacing:.23em;margin-top:4px}
+.header-right{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.live-dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:35px 0 27px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.24em}.hero h2{font-size:clamp(30px,5vw,54px);letter-spacing:-.055em;line-height:1.03;margin:10px 0}.hero h2 span{color:var(--cyan);text-shadow:0 0 22px #28f0e055}.hero p{color:var(--muted);margin:0;font-size:13px;line-height:1.7;max-width:600px}.date-chip{border:1px solid #28f0e055;border-radius:14px;padding:12px 15px;color:var(--cyan);background:#28f0e00b;font-size:11px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.metric{position:relative;overflow:hidden;min-height:140px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#142131,#0d1420 70%);box-shadow:var(--shadow);transition:transform .25s,border-color .25s,box-shadow .25s}.metric:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 15px 38px #28f0e01a,0 0 0 1px #28f0e022}.metric:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-45px;top:-48px;background:var(--glow,#28f0e0);filter:blur(55px);opacity:.2}.metric .label{font-size:10px;color:var(--muted);letter-spacing:.13em;font-weight:800}.metric .value{font-size:clamp(21px,3vw,30px);font-weight:850;letter-spacing:-.04em;margin:14px 0 5px}.metric .sub{font-size:10px;color:var(--muted)}.cyan{color:var(--cyan)}.pink{color:var(--pink)}.lime{color:var(--lime)}.gold{color:var(--gold)}.red{color:var(--red)}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;margin-top:16px}.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#111d2b,#0c131e);padding:21px;box-shadow:var(--shadow)}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.panel h3{font-size:14px;margin:0;letter-spacing:.04em}.hint{font-size:10px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;color:#a9bdcf;font-size:10px;font-weight:800;letter-spacing:.08em;margin:0 0 7px}.field input{width:100%;background:#09111b;border:1px solid #2a4054;border-radius:11px;padding:12px 12px;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #28f0e018,0 0 17px #28f0e018}.field small{display:block;color:#6f859a;font-size:9px;margin-top:5px}
+.divider{height:1px;background:var(--line);margin:19px 0}.section-label{font-size:10px;color:var(--pink);font-weight:900;letter-spacing:.17em;margin:0 0 13px}
+.result-list{display:grid;gap:11px}.result-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#aabccc}.result-row strong{color:var(--text);font-variant-numeric:tabular-nums}.result-row.total{padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:850}.result-row.total strong{color:var(--lime);font-size:19px}
+.progress-wrap{margin-top:20px}.progress-top{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:8px}.bar{height:10px;border-radius:20px;background:#263548;overflow:hidden}.bar span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));border-radius:20px;transition:width .3s}
+.break-even{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid #ffd16644;border-radius:15px;background:#ffd1660b;margin-top:16px}.break-icon{font-size:25px}.break-even strong{display:block;color:var(--gold);font-size:19px}.break-even small{color:var(--muted);font-size:10px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:1px solid #28f0e066;background:#28f0e012;color:var(--cyan);padding:10px 14px;border-radius:11px;font-size:11px;font-weight:850;cursor:pointer;transition:.2s}.btn:hover{background:var(--cyan);color:#071016;box-shadow:0 0 22px #28f0e055;transform:translateY(-2px)}.btn.secondary{border-color:#ff3dbb66;background:#ff3dbb0d;color:#ff78d0}.btn.secondary:hover{background:var(--pink);color:#180817}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:460px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:11px}th{color:var(--muted);font-size:9px;letter-spacing:.1em}td:last-child,th:last-child{text-align:right}.pill{display:inline-block;border-radius:20px;padding:4px 8px;background:#28f0e012;color:var(--cyan);font-size:9px}
+.tip{margin-top:16px;border:1px dashed #ff3dbb55;border-radius:15px;padding:14px;color:#c1ccda;font-size:11px;line-height:1.6;background:#ff3dbb08}.tip b{color:#ff7bd2}
+footer{text-align:center;color:#60758a;font-size:10px;padding:27px 0 0;letter-spacing:.06em}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.date-chip{align-self:flex-start}}
+@media(max-width:480px){.app{padding:16px 13px 40px}.brand h1{font-size:14px}.header-right{font-size:10px}.grid{gap:9px}.metric{padding:14px;min-height:125px}.metric .label{font-size:9px}.metric .value{font-size:22px}.panel{padding:16px}.form-grid{gap:10px}.field input{padding:11px 9px;font-size:13px}}
+
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}
+.chart-panel{min-width:0}
+.canvas-wrap{height:245px;position:relative;margin-top:10px}
+.canvas-wrap canvas{width:100%;height:100%;display:block}
+.chart-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:8px}
+.chart-legend span{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.cyan-dot{background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+.pink-dot{background:var(--pink);box-shadow:0 0 9px var(--pink)}
+.lime-dot{background:var(--lime);box-shadow:0 0 9px var(--lime)}
+.donut-layout{display:flex;align-items:center;gap:14px;min-height:245px}
+.donut-wrap{width:55%;height:220px;position:relative;flex:0 0 55%}
+.donut-wrap canvas{width:100%;height:100%;display:block}
+.donut-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none}
+.donut-center strong{font-size:18px;color:var(--text)}
+.donut-center small{font-size:8px;letter-spacing:.13em;color:var(--muted);margin-top:3px}
+.pie-legend{display:grid;gap:10px;min-width:0;flex:1}
+.pie-item{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:7px;font-size:9px;color:var(--muted)}
+.pie-item i{width:8px;height:8px;border-radius:50%}
+.pie-item strong{color:var(--text);font-size:9px}
+@media(max-width:850px){.chart-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.donut-layout{gap:6px}.donut-wrap{width:53%;flex-basis:53%;height:190px}.pie-legend{gap:8px}.canvas-wrap{height:220px}}
+
+
+.roadmap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:18px}
+.roadmap-card{display:flex;gap:13px;padding:15px;border:1px solid #2a4054;border-radius:15px;background:linear-gradient(135deg,#122131,#0b131e);transition:transform .22s,border-color .22s,box-shadow .22s}
+.roadmap-card:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 0 24px #ff3dbb18}
+.roadmap-no{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:11px;background:#28f0e012;border:1px solid #28f0e044}
+.roadmap-card h4{font-size:12px;margin:1px 0 6px;color:var(--text)}
+.roadmap-card p{font-size:10px;line-height:1.6;color:var(--muted);margin:0 0 9px}
+.roadmap-tag{font-size:8px;letter-spacing:.12em;font-weight:900;color:var(--pink)}
+.develop-steps{margin-top:20px;padding:17px;border:1px solid #28f0e033;border-radius:15px;background:#28f0e008}
+.develop-title{font-size:9px;letter-spacing:.18em;color:var(--cyan);font-weight:900;margin-bottom:14px}
+.step-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.step{display:grid;justify-items:center;gap:5px;text-align:center;min-width:0}
+.step b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#28f0e019;border:1px solid var(--cyan);color:var(--cyan);font-size:11px}
+.step strong{font-size:10px}.step small{font-size:8px;color:var(--muted)}
+.step-line>i{font-style:normal;color:var(--pink)}
+.roadmap-note{margin:14px 0 0;padding:12px;border-left:2px solid var(--gold);background:#ffd16609;color:#b8c7d5;font-size:10px;line-height:1.65}
+@media(max-width:650px){.roadmap-grid{grid-template-columns:1fr}.step-line{gap:4px}.step small{max-width:65px}.step-line>i{font-size:12px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">☕</div><div><h1>NEON CHAI <span class="cyan">/</span> LEDGER</h1><small>TEA SHOP PROFIT & LOSS STUDIO</small></div></div>
+  <div class="header-right"><span class="live-dot"></span> LIVE CALCULATOR</div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">BREW SMART. EARN BETTER.</div><h2>Your shop. Your numbers.<br><span>Your growth.</span></h2><p>Track today's tea sales, ingredient costs and shop expenses. Change any number and watch your profit update instantly.</p></div>
+  <div class="date-chip">✦ DAILY BUSINESS SNAPSHOT</div>
+</section>
+
+<section class="grid" aria-label="Profit and loss summary">
+  <div class="metric" style="--glow:var(--cyan)"><div class="label">TOTAL SALES</div><div class="value cyan" id="salesCard">₹0</div><div class="sub">Money received today</div></div>
+  <div class="metric" style="--glow:var(--pink)"><div class="label">TOTAL COST</div><div class="value pink" id="costCard">₹0</div><div class="sub">Making cost + expenses</div></div>
+  <div class="metric" style="--glow:var(--lime)"><div class="label">NET PROFIT / LOSS</div><div class="value lime" id="profitCard">₹0</div><div class="sub" id="profitCaption">Your take-home result</div></div>
+  <div class="metric" style="--glow:var(--gold)"><div class="label">PROFIT MARGIN</div><div class="value gold" id="marginCard">0%</div><div class="sub">Profit as a share of sales</div></div>
+</section>
+
+<div class="layout">
+<section class="panel">
+  <div class="panel-head"><h3>🧾 Enter today's numbers</h3><span class="hint">EDIT THE VALUES</span></div>
+  <p class="section-label">01 / SALES</p>
+  <div class="form-grid">
+    <div class="field"><label for="teaPrice">Tea selling price (₹ / cup)</label><input id="teaPrice" type="number" min="0" step="0.5" value="15"></div>
+    <div class="field"><label for="cupsSold">Tea cups sold today</label><input id="cupsSold" type="number" min="0" step="1" value="100"></div>
+    <div class="field"><label for="otherSales">Other sales (₹)</label><input id="otherSales" type="number" min="0" step="1" value="300"><small>Snacks, coffee, cool drinks, etc.</small></div>
+  </div>
+  <div class="divider"></div>
+  <p class="section-label">02 / TEA MAKING COST</p>
+  <div class="form-grid">
+    <div class="field"><label for="milk">Milk cost (₹)</label><input id="milk" type="number" min="0" step="1" value="350"></div>
+    <div class="field"><label for="teaPowder">Tea powder (₹)</label><input id="teaPowder" type="number" min="0" step="1" value="120"></div>
+    <div class="field"><label for="sugar">Sugar (₹)</label><input id="sugar" type="number" min="0" step="1" value="80"></div>
+    <div class="field"><label for="gas">Gas / fuel (₹)</label><input id="gas" type="number" min="0" step="1" value="60"></div>
+  </div>
+  <div class="divider"></div>
+  <p class="section-label">03 / SHOP EXPENSES</p>
+  <div class="form-grid">
+    <div class="field"><label for="rent">Rent allocation (₹)</label><input id="rent" type="number" min="0" step="1" value="100"></div>
+    <div class="field"><label for="wages">Staff wages (₹)</label><input id="wages" type="number" min="0" step="1" value="200"></div>
+    <div class="field"><label for="electricity">Electricity / water (₹)</label><input id="electricity" type="number" min="0" step="1" value="50"></div>
+    <div class="field"><label for="otherCosts">Other expenses (₹)</label><input id="otherCosts" type="number" min="0" step="1" value="40"></div>
+  </div>
+  <div class="actions"><button class="btn" id="resetBtn" type="button">↺ RESET SAMPLE</button><button class="btn secondary" id="clearBtn" type="button">CLEAR ALL VALUES</button></div>
+  <div class="tip"><b>Quick tip:</b> Enter only the cost used for today's business. For monthly rent, divide it by the number of days you want to account for.</div>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h3>📊 Today's breakdown</h3><span class="pill">AUTO CALCULATED</span></div>
+  <div class="result-list">
+    <div class="result-row"><span>Tea sales</span><strong id="teaSales">₹0</strong></div>
+    <div class="result-row"><span>Other sales</span><strong id="otherSalesOut">₹0</strong></div>
+    <div class="result-row total"><span>Total revenue</span><strong id="revenueOut">₹0</strong></div>
+    <div class="divider"></div>
+    <div class="result-row"><span>Tea ingredients & fuel</span><strong id="ingredientsOut">₹0</strong></div>
+    <div class="result-row"><span>Shop expenses</span><strong id="expensesOut">₹0</strong></div>
+    <div class="result-row total"><span>Total cost</span><strong id="totalCostOut">₹0</strong></div>
+    <div class="result-row total"><span>NET RESULT</span><strong id="netOut">₹0</strong></div>
+  </div>
+  <div class="progress-wrap"><div class="progress-top"><span>Profit margin</span><strong id="marginOut">0%</strong></div><div class="bar"><span id="marginBar"></span></div></div>
+  <div class="break-even"><div class="break-icon">🎯</div><div><small>BREAK-EVEN TEA CUPS (estimate)</small><strong id="breakEven">0 cups</strong><small>To cover today's costs using tea sales only</small></div></div>
+  <div class="tip" id="insight">Enter your actual sales and costs to see your business insight.</div>
+</section>
+</div>
+
+
+<section class="chart-grid">
+  <div class="panel chart-panel">
+    <div class="panel-head"><h3>📈 Sales vs Cost vs Profit</h3><span class="pill">LIVE GRAPH</span></div>
+    <p class="hint">Your current figures, compared visually.</p>
+    <div class="canvas-wrap"><canvas id="profitChart" aria-label="Bar chart comparing sales, total cost and net profit"></canvas></div>
+    <div class="chart-legend"><span><i class="dot cyan-dot"></i>Sales</span><span><i class="dot pink-dot"></i>Total cost</span><span><i class="dot lime-dot"></i>Profit</span></div>
+  </div>
+  <div class="panel chart-panel">
+    <div class="panel-head"><h3>🍩 Expense Breakdown</h3><span class="pill">PIE CHART</span></div>
+    <p class="hint">Where today's shop money goes.</p>
+    <div class="donut-layout">
+      <div class="donut-wrap"><canvas id="expenseChart" aria-label="Pie chart showing expense categories"></canvas><div class="donut-center"><strong id="donutTotal">₹0</strong><small>TOTAL COST</small></div></div>
+      <div class="pie-legend" id="pieLegend"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" style="margin-top:16px">
+  <div class="panel-head"><h3>💡 Know your numbers</h3><span class="hint">FORMULAS USED</span></div>
+  <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div><span class="pill">SALES</span><p class="hint">Tea price × cups sold + other sales</p></div>
+    <div><span class="pill">TOTAL COST</span><p class="hint">Ingredients + fuel + rent + wages + other expenses</p></div>
+    <div><span class="pill">NET PROFIT</span><p class="hint">Total sales − total cost</p></div>
+  </div>
+</section>
+
+<section class="panel roadmap-panel" id="develop-next" style="margin-top:16px">
+  <div class="panel-head">
+    <h3>🚀 How to develop this website further</h3>
+    <span class="pill">NEXT LEVEL ROADMAP</span>
+  </div>
+  <p class="hint">A simple upgrade path to turn this daily calculator into a complete tea-shop business management system.</p>
+  <div class="roadmap-grid">
+    <article class="roadmap-card"><span class="roadmap-no">01</span><div><h4>Save daily records</h4><p>Store each day's sales, costs and profit so you can review previous days instead of entering everything again.</p><span class="roadmap-tag">DAILY HISTORY</span></div></article>
+    <article class="roadmap-card"><span class="roadmap-no">02</span><div><h4>Monthly reports</h4><p>Compare daily and monthly revenue, expenses, net profit and profit margin with clear graphs.</p><span class="roadmap-tag">MONTHLY ANALYTICS</span></div></article>
+    <article class="roadmap-card"><span class="roadmap-no">03</span><div><h4>Tea & snacks stock</h4><p>Track milk, tea powder, sugar, cups and snack stock. Get a low-stock reminder before items run out.</p><span class="roadmap-tag">INVENTORY CONTROL</span></div></article>
+    <article class="roadmap-card"><span class="roadmap-no">04</span><div><h4>Download reports</h4><p>Export your records as CSV or print a daily / monthly report for your accounts.</p><span class="roadmap-tag">CSV & PRINT</span></div></article>
+    <article class="roadmap-card"><span class="roadmap-no">05</span><div><h4>Staff & shop accounts</h4><p>Add secure owner and staff logins with different access permissions.</p><span class="roadmap-tag">SECURE LOGIN</span></div></article>
+    <article class="roadmap-card"><span class="roadmap-no">06</span><div><h4>Online backup</h4><p>Connect a database and cloud backup so your business records can be accessed across devices.</p><span class="roadmap-tag">CLOUD DATABASE</span></div></article>
+  </div>
+  <div class="develop-steps">
+    <div class="develop-title">HOW THE DEVELOPMENT WORKS</div>
+    <div class="step-line">
+      <div class="step"><b>1</b><strong>Plan</strong><small>Choose features</small></div>
+      <i>→</i>
+      <div class="step"><b>2</b><strong>Build</strong><small>Add screens & logic</small></div>
+      <i>→</i>
+      <div class="step"><b>3</b><strong>Test</strong><small>Check calculations</small></div>
+      <i>→</i>
+      <div class="step"><b>4</b><strong>Publish</strong><small>Host with HTTPS</small></div>
+    </div>
+  </div>
+  <p class="roadmap-note">Recommended order: start with daily history and CSV export, then add monthly reports and stock tracking. A real login and cloud backup need a secure backend/database; this standalone HTML file does not provide those by itself.</p>
+</section>
+
+<footer>☕ NEON CHAI LEDGER · BREW SMART · TRACK EVERY RUPEE</footer>
+</div>
+<script>
+const ids=['teaPrice','cupsSold','otherSales','milk','teaPowder','sugar','gas','rent','wages','electricity','otherCosts'];
+const defaults={teaPrice:15,cupsSold:100,otherSales:300,milk:350,teaPowder:120,sugar:80,gas:60,rent:100,wages:200,electricity:50,otherCosts:40};
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function val(id){return Math.max(0,Number($(id).value)||0)}
+function calculate(){
+ const teaSales=val('teaPrice')*val('cupsSold'),other=val('otherSales'),revenue=teaSales+other;
+ const ingredients=val('milk')+val('teaPowder')+val('sugar')+val('gas');
+ const expenses=val('rent')+val('wages')+val('electricity')+val('otherCosts');
+ const cost=ingredients+expenses,profit=revenue-cost,margin=revenue>0?profit/revenue*100:0;
+ const perCup=val('teaPrice'),breakEven=perCup>0?Math.ceil(cost/perCup):0;
+ $('salesCard').textContent=money(revenue);$('costCard').textContent=money(cost);$('profitCard').textContent=(profit<0?'−':'')+money(Math.abs(profit));
+ $('profitCard').className='value '+(profit>=0?'lime':'red');$('profitCaption').textContent=profit>=0?'Business is in profit':'Business is currently in loss';
+ $('marginCard').textContent=(Math.round(margin*10)/10)+'%';
+ $('teaSales').textContent=money(teaSales);$('otherSalesOut').textContent=money(other);$('revenueOut').textContent=money(revenue);
+ $('ingredientsOut').textContent=money(ingredients);$('expensesOut').textContent=money(expenses);$('totalCostOut').textContent=money(cost);
+ $('netOut').textContent=(profit<0?'−':'')+money(Math.abs(profit));$('netOut').style.color=profit>=0?'var(--lime)':'var(--red)';
+ $('marginOut').textContent=(Math.round(margin*10)/10)+'%';$('marginBar').style.width=Math.max(0,Math.min(100,margin))+'%';
+ $('breakEven').textContent=breakEven.toLocaleString('en-IN')+' cups';
+ $('insight').innerHTML= revenue===0?'Add your sales to calculate profit or loss.':profit>0?'<b>Nice brewing!</b> You are making '+money(profit)+' today. Keep tracking your costs to protect your margin.':profit===0?'<b>Break-even day.</b> Your sales exactly cover the costs entered.':'<b>Check your costs.</b> You are short by '+money(Math.abs(profit))+' today. Review expenses or sales volume.';
+ drawCharts({revenue,cost,profit,ingredients,expenses});
+}
+
+function drawCharts(data){
+ const {revenue,cost,profit,ingredients,expenses}=data;
+ const colors=['#28f0e0','#ff3dbb','#b8ff4d','#ffd166','#8e7bff','#ff8a5b','#68a8ff','#d4e65b'];
+ const bar=document.getElementById('profitChart');
+ if(bar){
+  const rect=bar.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  bar.width=Math.max(1,rect.width*dpr);bar.height=Math.max(1,rect.height*dpr);
+  const c=bar.getContext('2d');c.scale(dpr,dpr);
+  const w=rect.width,h=rect.height,left=42,right=12,top=15,bottom=38;
+  const vals=[revenue,cost,Math.max(0,profit)],labels=['Sales','Cost','Profit'];
+  const max=Math.max(100,...vals)*1.18,plotH=h-top-bottom,plotW=w-left-right;
+  c.font='10px system-ui';c.textAlign='right';c.textBaseline='middle';
+  for(let i=0;i<4;i++){let y=top+plotH*i/3;c.strokeStyle='#26384b';c.lineWidth=1;c.beginPath();c.moveTo(left,y);c.lineTo(w-right,y);c.stroke();c.fillStyle='#7890a5';c.fillText('₹'+Math.round(max*(1-i/3)).toLocaleString('en-IN'),left-7,y);}
+  const fills=['#28f0e0','#ff3dbb','#b8ff4d'],slot=plotW/3,bw=Math.min(48,slot*.48);
+  vals.forEach((v,i)=>{let bh=Math.max(v>0?3:0,(v/max)*plotH),x=left+slot*i+(slot-bw)/2,y=top+plotH-bh;
+   let grad=c.createLinearGradient(0,y,0,top+plotH);grad.addColorStop(0,fills[i]);grad.addColorStop(1,fills[i]+'55');
+   c.fillStyle=grad;c.shadowColor=fills[i];c.shadowBlur=12;c.beginPath();c.roundRect(x,y,bw,bh,[7,7,2,2]);c.fill();c.shadowBlur=0;
+   c.fillStyle='#eaf5ff';c.textAlign='center';c.font='bold 10px system-ui';c.fillText('₹'+Math.round(v).toLocaleString('en-IN'),x+bw/2,Math.max(10,y-10));
+   c.fillStyle='#91a6ba';c.font='10px system-ui';c.fillText(labels[i],x+bw/2,h-15);
+  });
+ }
+ const pie=document.getElementById('expenseChart');
+ if(pie){
+  const rect=pie.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  pie.width=Math.max(1,rect.width*dpr);pie.height=Math.max(1,rect.height*dpr);
+  const c=pie.getContext('2d');c.scale(dpr,dpr);
+  const items=[
+   ['Milk',val('milk')],['Tea powder',val('teaPowder')],['Sugar',val('sugar')],['Gas / fuel',val('gas')],
+   ['Rent',val('rent')],['Staff wages',val('wages')],['Electricity',val('electricity')],['Other',val('otherCosts')]
+  ];
+  const total=items.reduce((s,x)=>s+x[1],0);
+  document.getElementById('donutTotal').textContent=money(total);
+  const cx=rect.width/2,cy=rect.height/2,r=Math.min(rect.width,rect.height)*.42;
+  let angle=-Math.PI/2;
+  if(total===0){c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.strokeStyle='#2a3a4c';c.lineWidth=20;c.stroke();}
+  else items.forEach((it,i)=>{if(it[1]<=0)return;let next=angle+it[1]/total*Math.PI*2;c.beginPath();c.arc(cx,cy,r,angle,next);c.strokeStyle=colors[i];c.lineWidth=20;c.lineCap='butt';c.stroke();angle=next;});
+  document.getElementById('pieLegend').innerHTML=items.filter(x=>x[1]>0).map(x=>{let i=items.indexOf(x);return `<div class="pie-item"><i style="background:${colors[i]}"></i><span>${x[0]}</span><strong>${Math.round(x[1]/(total||1)*100)}%</strong></div>`;}).join('')||'<span class="hint">Enter expenses to see the breakdown.</span>';
+ }
+}
+
+ids.forEach(id=>$(id).addEventListener('input',calculate));
+$('resetBtn').addEventListener('click',()=>{ids.forEach(id=>$(id).value=defaults[id]);calculate()});
+$('clearBtn').addEventListener('click',()=>{ids.forEach(id=>$(id).value=0);calculate()});
+calculate();
+window.addEventListener('resize',()=>calculate());
+</script>
+</body>
+</html>
